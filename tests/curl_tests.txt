@@ -1,0 +1,20 @@
+
+# Assignment 2 - FastAPI Endpoint Tests
+
+# 1. Welcome endpoint
+curl.exe http://127.0.0.1:8000/
+
+# 2. Health endpoint
+curl.exe http://127.0.0.1:8000/health
+
+# 3. Model information
+curl.exe http://127.0.0.1:8000/model
+
+# 4. Valid patient prediction
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":45,\"sex\":1,\"bmi\":28.5,\"systolic_bp\":130,\"diastolic_bp\":85,\"fasting_glucose\":120,\"hba1c\":6.5,\"fasting_insulin\":15,\"total_cholesterol\":210,\"hdl\":45,\"ldl\":130,\"triglycerides\":150,\"smoker\":0,\"physically_active\":1,\"family_history_diabetes\":1}"
+
+# 5. Invalid input test (negative age)
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":-5,\"sex\":1,\"bmi\":28.5,\"systolic_bp\":130,\"diastolic_bp\":85,\"fasting_glucose\":120,\"hba1c\":6.5,\"fasting_insulin\":15,\"total_cholesterol\":210,\"hdl\":45,\"ldl\":130,\"triglycerides\":150,\"smoker\":0,\"physically_active\":1,\"family_history_diabetes\":1}"
+
+# 6. Missing fields test
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":45,\"sex\":1,\"bmi\":28.5}"
