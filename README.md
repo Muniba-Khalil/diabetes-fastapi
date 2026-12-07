@@ -177,7 +177,55 @@ All curl test commands and their descriptions are provided in:
 
 `tests/curl_tests.txt`
 
-## 11. Screenshots and Testing Evidence
+## 11. Example curl Commands
+
+Start the API server before running these commands:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+### 1. Welcome Endpoint
+
+```powershell
+curl.exe http://127.0.0.1:8000/
+```
+
+### 2. Health Check
+
+```powershell
+curl.exe http://127.0.0.1:8000/health
+```
+
+### 3. Model Information
+
+```powershell
+curl.exe http://127.0.0.1:8000/model
+```
+
+### 4. Valid Diabetes Prediction
+
+```powershell
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":45,\"sex\":1,\"bmi\":28.5,\"systolic_bp\":130,\"diastolic_bp\":85,\"fasting_glucose\":120,\"hba1c\":6.5,\"fasting_insulin\":15,\"total_cholesterol\":210,\"hdl\":45,\"ldl\":130,\"triglycerides\":150,\"smoker\":0,\"physically_active\":1,\"family_history_diabetes\":1}"
+```
+
+### 5. Invalid Input Test
+
+This test uses a negative age to demonstrate input validation.
+
+```powershell
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":-5,\"sex\":1,\"bmi\":28.5,\"systolic_bp\":130,\"diastolic_bp\":85,\"fasting_glucose\":120,\"hba1c\":6.5,\"fasting_insulin\":15,\"total_cholesterol\":210,\"hdl\":45,\"ldl\":130,\"triglycerides\":150,\"smoker\":0,\"physically_active\":1,\"family_history_diabetes\":1}"
+```
+
+### 6. Missing Fields Test
+
+```powershell
+curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --% -d "{\"age\":45,\"sex\":1,\"bmi\":28.5}"
+```
+
+The invalid input and missing fields tests return HTTP 422 validation errors, while valid requests return the expected JSON responses.
+
+## 12. Screenshots and Testing Evidence
 
 A PDF document named `Muniba_Khalil_04162313016_Assignment_2_Report` is included in this repository.
 
@@ -191,13 +239,13 @@ It contains screenshots demonstrating:
 
 The PDF provides visual evidence of the API implementation and testing process.
 
-## 12. Repository
+## 13. Repository
 
 GitHub Repository:
 
 https://github.com/Muniba-Khalil/diabetes-fastapi
 
-## 13. Conclusion
+## 14. Conclusion
 
 This assignment demonstrates how to serve a previously trained machine learning classifier through a FastAPI REST API.
 
