@@ -179,7 +179,7 @@ All curl test commands and their descriptions are provided in:
 
 ## 11. Screenshots and Testing Evidence
 
-A PDF document named `Muniba_Khalil_04162313016_Assignment_2_Report` is included in the folder.
+A PDF document named `Muniba_Khalil_04162313016_Assignment_2_Report` is included in this repository.
 
 It contains screenshots demonstrating:
 
